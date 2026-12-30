@@ -1,0 +1,44 @@
+{
+  "files": {
+    "libosal_uipc.so": {
+      "size": 75216,
+      "hash": "e351be282b5c02f9bc49b577efc9570aed226ae66ec4ecb46eca3b3759f7b4fd"
+    },
+    "libsony_preload.so": {
+      "size": 150008,
+      "hash": "fdf073584807f2c3ef970c38b2799bcdb43ef8e8f5643610aaeacb0c128fb503"
+    },
+    "libIMDB.so": {
+      "size": 75632,
+      "hash": "f5bdb36a76dcada5d0355d1cd5d367f2a69b4d097eab5a893b7e7b43a090b08d"
+    },
+    "nflasha7": {
+      "size": 5222400,
+      "hash": "f0d6a0f38807833e8fabf161834f4ede2294ae80f34810b97b4fecfa60561f87"
+    },
+    "nflasha15": {
+      "size": 770030592,
+      "hash": "621d152c075712369464248b0bfb46451220f6fc8e26a058a5ed5dcb898bd915"
+    },
+    "DmmCfg.bin": {
+      "size": 65956,
+      "hash": "6c37baddaa60b6756340f77b051eed948978cea28d04f499f91263c9d270d962"
+    },
+    "ulogio.bin": {
+      "size": 2900,
+      "hash": "cf2695f1cf9ef476cd228ea7e868d8c853896cae6d11d9876730c80d5a011404"
+    },
+    "MYingHeiC-GB18030-SJ_wIcon.ltt": {
+      "size": 2054740,
+      "hash": "a8afccc2e226d5a519f3698796c2a76a0ad6e163f7e5fc9e35d5e89d58db3276"
+    },
+    "MYingHeiC-Big5-SJ_wIcon.ltt": {
+      "size": 1150740,
+      "hash": "25f3afa8008c6d038e5bf61582c06539a70786a2de1c74fe63e73814d468ab9f"
+    },
+    "Backup.bin": {
+      "size": 2390264,
+      "hash": "3dab4f0d6b7790f4a7798034b57f43bfe3255c39dc6da2897fc288b3a218fe47"
+    }
+  }
+}

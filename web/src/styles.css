@@ -1,0 +1,807 @@
+:root {
+  color-scheme: light dark;
+  /* Must match STAGE_COLOR in theme.ts. */
+  --stage: #f7f7f8;
+  --surface: #fff;
+  --fill: #f0f0f2;
+  --fill-hover: #e6e6e9;
+  --line: #e2e2e6;
+  --ink: #18181b;
+  --ink-2: #46464d;
+  --ink-3: #66666e;
+  /* The orange ring around the lens mount. */
+  --alpha: #e0561b;
+  --alpha-lit: #ff6a2b;
+  --on-ink: #fff;
+  --ink-hover: #303035;
+  /* The selected segment and the switch track. */
+  --raised: #fff;
+  --track: #8e8e96;
+  --danger: #b72020;
+  --leader: #32323260;
+  --shadow: 0 1px 2px #18181b0d, 0 8px 28px #18181b1a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stage: #1b1b1e;
+    --surface: #27272b;
+    --fill: #35353a;
+    --fill-hover: #424248;
+    --line: #3b3b41;
+    --ink: #f1f1f3;
+    --ink-2: #cfcfd5;
+    --ink-3: #a3a3ac;
+    --alpha: #ff6a2b;
+    /* Buttons in ink colour are light here, so the lit mark is darker. */
+    --alpha-lit: #e0561b;
+    --on-ink: #18181b;
+    --ink-hover: #d9d9de;
+    --raised: #57575e;
+    --track: #6d6d75;
+    --danger: #ff8a80;
+    --leader: #d4d4da70;
+    --shadow: 0 1px 2px #0004, 0 8px 28px #0006;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--stage);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Text', 'PingFang SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible,
+.select-trigger:has(select:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* The canvas fills the window. The interface floats above it. */
+.showcase {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.canvas-wrap {
+  position: absolute;
+  inset: 0;
+}
+.stage-overlay {
+  position: absolute;
+  pointer-events: none;
+}
+
+.stage-header {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  pointer-events: none;
+}
+.stage-header > * {
+  pointer-events: auto;
+}
+.stage-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.stage-brand h1 {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.stage-brand span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.stage-header nav {
+  display: flex;
+  gap: 4px;
+}
+.stage-header nav > * {
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 32px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.stage-header nav > :hover {
+  background: var(--fill-hover);
+  color: var(--ink);
+}
+
+/* Toolbar */
+.toolbar {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.toolbar > button,
+.select-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.15s ease;
+}
+.toolbar > button:not(:disabled):hover,
+.select-trigger:hover,
+.toolbar > button:has(+ .camera-popover:popover-open) {
+  background: var(--fill);
+  color: var(--ink);
+}
+.select-trigger .wide-only {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* A native menu over a custom label keeps platform pickers on phones. */
+.select-trigger select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.chevron {
+  color: var(--ink-3);
+}
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--line);
+}
+.toolbar > button.active::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--alpha);
+}
+.toolbar > .rec-stop {
+  color: var(--danger);
+}
+
+/* The index mark follows the camera's own power switch. */
+.toolbar > .power-btn,
+.toolbar > .power-btn:not(:disabled):hover {
+  margin-left: 4px;
+  padding: 0 16px 0 14px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+  gap: 8px;
+}
+.toolbar > .power-btn:not(:disabled):hover {
+  background: var(--ink-hover);
+}
+.toolbar > .power-btn:disabled {
+  opacity: 1;
+}
+.power-btn::before {
+  content: '';
+  width: 3px;
+  height: 12px;
+  border-radius: 1px;
+  background: #8b8b93;
+  transition: background 0.2s ease;
+}
+.power-btn.on::before,
+.power-btn.booting::before {
+  background: var(--alpha-lit);
+}
+.power-btn.booting::before {
+  animation: boot 1s ease-in-out infinite alternate;
+}
+@keyframes boot {
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* Popovers */
+.camera-popover {
+  position: fixed;
+  margin: auto;
+  width: min(312px, calc(100vw - 24px));
+  max-height: min(65dvh, 560px);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  overscroll-behavior: contain;
+}
+@supports (position-area: top) {
+  .camera-popover {
+    inset: auto;
+    position-area: top;
+    margin: 0 8px 12px;
+  }
+  #about {
+    position-area: bottom span-left;
+    margin: 8px 8px 0;
+  }
+}
+.camera-popover header,
+.tool-row,
+.option-row,
+.camera-popover label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.camera-popover label {
+  margin-top: 12px;
+  accent-color: var(--ink);
+}
+.option-row {
+  min-height: 36px;
+  color: var(--ink-2);
+}
+.option-row + .option-row,
+.segmented + .option-row {
+  margin-top: 8px;
+}
+.camera-popover button {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--ink);
+}
+.camera-popover button:not(:disabled):hover {
+  background: var(--fill-hover);
+}
+.camera-popover .tool-row button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.camera-popover header button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  padding: 0;
+  margin: -6px -8px -6px 0;
+  background: transparent;
+  color: var(--ink-3);
+}
+.camera-popover .segmented {
+  display: flex;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--fill);
+}
+.camera-popover .segmented button {
+  flex: 1 1 auto;
+  min-width: 48px;
+  padding: 0 8px;
+  white-space: nowrap;
+  color: var(--ink-2);
+  background: transparent;
+}
+.camera-popover .segmented button:hover {
+  color: var(--ink);
+  background: transparent;
+}
+.camera-popover .segmented button[aria-pressed='true'] {
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px #18181b26;
+}
+[role='switch'] {
+  appearance: none;
+  position: relative;
+  width: 36px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--track);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+[role='switch']::before {
+  content: '';
+  position: absolute;
+  inset: 2px auto auto 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+[role='switch']:checked {
+  background: var(--ink);
+}
+[role='switch']:checked::before {
+  background: var(--on-ink);
+  transform: translateX(14px);
+}
+.camera-popover details {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.camera-popover summary {
+  cursor: pointer;
+}
+.camera-popover p {
+  color: var(--ink-3);
+  margin-top: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.camera-popover .tool-row {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.camera-popover .tool-row select {
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.camera-popover a {
+  color: var(--ink);
+  text-decoration-color: #a1a1aa;
+  text-underline-offset: 3px;
+}
+.credits {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.credits dt {
+  color: var(--ink-3);
+}
+.credits dd {
+  text-align: right;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.photo-grid .thumbnail {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  display: block;
+}
+.thumbnail[aria-pressed='true'] {
+  outline: 2px solid var(--alpha);
+}
+.thumbnail :is(img, video) {
+  display: block;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  width: 100%;
+}
+.thumbnail video {
+  object-fit: contain;
+  background: #111;
+}
+
+/* Contextual actions and messages sit above the model. */
+.model-actions,
+.camera-notice {
+  position: absolute;
+  left: calc((100% - var(--inset-right, 0px)) / 2);
+  transform: translateX(-50%);
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100% - var(--inset-right, 0px) - 16px);
+}
+.model-actions {
+  top: 63px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.model-actions button {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--ink-2);
+}
+.model-actions button:hover {
+  background: var(--fill);
+}
+.model-actions button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.model-actions :is(span, a) {
+  padding: 0 8px;
+  color: var(--ink-2);
+}
+.camera-notice {
+  z-index: 2;
+  top: 112px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 13px;
+  pointer-events: none;
+}
+.three-orbit-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--stage) 90%, transparent);
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.three-orbit-hint.active {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.boot-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.boot-status strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.boot-steps {
+  flex: none;
+  display: flex;
+  gap: 3px;
+}
+.boot-steps i {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(var(--alpha) 0 0) no-repeat 0 / calc(var(--share) * 100%) var(--fill-hover);
+}
+.boot-steps .current {
+  animation: boot 1s ease-in-out infinite alternate;
+}
+.three-callouts-svg {
+  & .halo {
+    stroke: var(--stage);
+  }
+  & .leader {
+    stroke: var(--leader);
+  }
+  & circle {
+    fill: var(--ink-3);
+    stroke: var(--stage);
+  }
+  & rect {
+    fill: color-mix(in srgb, var(--stage) 83%, transparent);
+  }
+  & text {
+    fill: var(--ink-2);
+  }
+  & .selected .leader {
+    stroke: var(--ink);
+  }
+  & .selected :is(circle, rect),
+  & [data-lens]:is(:hover, :focus-visible) rect {
+    fill: var(--ink);
+  }
+  & .selected text,
+  & [data-lens]:is(:hover, :focus-visible) text {
+    fill: var(--on-ink);
+  }
+}
+
+/* Part card. App.tsx reserves this width when framing the model. */
+.part-card {
+  position: absolute;
+  top: 63px;
+  right: 16px;
+  width: 314px;
+  max-height: calc(100% - 142px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+@starting-style {
+  .part-card {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.part-detail {
+  padding: 20px;
+}
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card-header h2 {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 650;
+}
+.card-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px -8px -4px 0;
+  border-radius: 8px;
+  color: var(--ink-3);
+}
+.card-close:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.detail-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+.detail-desc {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.manual-controls {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.manual-controls:not(:has(button, input, output)) {
+  display: none;
+}
+.detail-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.manual-controls > .detail-actions:first-child {
+  margin-top: 0;
+}
+.detail-actions:empty {
+  display: none;
+}
+.detail-actions button,
+.lens-stop button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--fill);
+  font-size: 13px;
+  font-weight: 500;
+}
+.detail-actions button:not(:disabled):hover,
+.lens-stop button:not(:disabled):hover {
+  background: var(--fill-hover);
+}
+.detail-actions button.primary,
+.detail-actions button.primary:hover,
+.lens-stop .iris-mode[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.lens-settings {
+  display: grid;
+  gap: 16px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--ink);
+}
+.lens-settings .detail-actions {
+  margin: 0;
+}
+.lens-settings small {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.lens-stop {
+  display: grid;
+  grid-template-columns: 40px 40px 1fr 40px;
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+  font-weight: 600;
+}
+.lens-stop button {
+  padding: 0;
+}
+.lens-settings label {
+  display: grid;
+  gap: 6px;
+}
+.lens-settings input {
+  width: 100%;
+}
+.eye-target {
+  padding: 20px 8px 12px;
+  background: #18181b;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.eye-target div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font: 32px/1 monospace;
+}
+.eye-target span {
+  width: 35px;
+  height: 30px;
+  background: repeating-linear-gradient(90deg, white 0 1px, transparent 1px 4px);
+}
+.eye-target span:last-child {
+  transform: rotate(90deg);
+}
+.hdmi-output {
+  margin: 12px 0;
+}
+.hdmi-output canvas {
+  width: 100%;
+  background: #111;
+}
+.hdmi-output figcaption {
+  font-size: 12px;
+}
+
+/* App.tsx uses the same breakpoint to reserve space for the bottom sheet. */
+@media (max-width: 860px) {
+  .stage-header {
+    padding: 10px 14px;
+  }
+  .part-card {
+    inset: auto 8px calc(max(12px, env(safe-area-inset-bottom)) + 58px);
+    width: auto;
+    max-height: 38dvh;
+  }
+  .part-detail {
+    padding: 16px;
+  }
+  .model-actions {
+    top: 52px;
+  }
+  .camera-notice {
+    top: 100px;
+  }
+}
+@media (max-width: 600px) {
+  .toolbar {
+    justify-content: center;
+    gap: 0;
+  }
+  .toolbar > button,
+  .select-trigger {
+    height: 40px;
+    padding: 0 9px;
+  }
+  .toolbar .chevron,
+  .toolbar .wide-only,
+  .toolbar-divider {
+    display: none;
+  }
+  .toolbar > .power-btn {
+    padding: 0 12px 0 10px;
+  }
+  /* English labels are longer. */
+  :lang(en) .toolbar > button:not(.power-btn),
+  :lang(en) .select-trigger {
+    padding: 0 6px;
+  }
+  /* Make room for the stop button. */
+  .toolbar:has(.rec-stop) .select-trigger {
+    display: none;
+  }
+  .camera-popover button,
+  .detail-actions button,
+  .lens-stop button {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

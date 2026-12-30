@@ -1,0 +1,38 @@
+# Local firmware, extracted libraries and compiler inputs
+unpacked
+sony-libs
+sony-syslib
+incoming
+nflasha*
+*.[bB][iI][nN]
+*.so
+*.ko
+*.ltt
+shim/test_dlopen
+shim/.build.*/
+x265.tar.gz
+
+# Camera exports and diagnostic frames
+*.[aA][rR][wW]
+*.[hH][iI][fF]
+DSC[0-9][0-9][0-9][0-9][0-9].*
+*.ppm
+*.png
+!web/public/apple-touch-icon.png
+*.log
+
+# Dependencies, generated encoder, builds and deployment state
+node_modules/
+web/dist/
+web/public/hevc/
+.wrangler/
+
+# Developer credentials and local settings
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+.DS_Store

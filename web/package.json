@@ -1,0 +1,31 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev --port 5173 --host 127.0.0.1",
+    "test": "vp test run",
+    "typecheck": "tsc --noEmit",
+    "build:hevc": "bash ../scripts/build-hevc.sh",
+    "build": "vp build",
+    "build:cloudflare": "node build-cloudflare.mjs",
+    "preview": "vp preview --port 5173 --host 127.0.0.1",
+    "check": "vp check && pnpm run typecheck && pnpm test && pnpm run build"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.9",
+    "three": "^0.174.0",
+    "unkernel": "0.3.0-261211-8c60aa6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.174.0",
+    "playwright-core": "1.66.1",
+    "typescript": "^5.7.3",
+    "vite": "catalog:",
+    "vite-plugin-solid": "^2.11.8",
+    "vite-plus": "catalog:"
+  }
+}

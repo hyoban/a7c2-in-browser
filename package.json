@@ -1,0 +1,28 @@
+{
+  "name": "a7c2-in-browser",
+  "private": true,
+  "description": "Interactive 3D Sony α7C II that runs the camera firmware in the browser",
+  "homepage": "https://a7c2.hyoban.cc",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hyoban/a7c2-in-browser.git"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web run dev",
+    "test": "pnpm --filter web run test",
+    "typecheck": "pnpm --filter web run typecheck",
+    "build:hevc": "pnpm --filter web run build:hevc",
+    "build": "pnpm --filter web run build",
+    "build:cloudflare": "pnpm --filter web run build:cloudflare",
+    "preview": "pnpm --filter web run preview",
+    "check": "vp check && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=24.20.0"
+  },
+  "packageManager": "pnpm@12.31.0"
+}
