@@ -1,5 +1,5 @@
+import type { BayState } from '@hyoban/a7c2-model';
 import { createSignal, createMemo, createEffect, onCleanup, on } from 'solid-js';
-import type { BayState } from '../compartments';
 import { tr } from '../i18n';
 
 interface Props {

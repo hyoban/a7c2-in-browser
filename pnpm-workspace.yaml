@@ -1,7 +1,10 @@
 packages:
   - web
+  - packages/*
 
 catalog:
+  '@types/three': ^0.174.0
+  three: ^0.174.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0
   vitest: 5.1.2

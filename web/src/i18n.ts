@@ -1,8 +1,9 @@
+import type { Copy } from '@hyoban/a7c2-model';
 import { createSignal } from 'solid-js';
 
+export type { Copy };
+
 type Locale = 'zh' | 'en';
-/** Text stored outside the interface: shared by both languages, or [Chinese, English]. */
-export type Copy = string | readonly [zh: string, en: string];
 
 const STORAGE_KEY = 'locale';
 

@@ -1,5 +1,5 @@
+import { LENS_SPECS, type LensId } from '@hyoban/a7c2-model';
 import { CAMERA_PARTS, type ViewId } from './cameraParts';
-import { LENS_SPECS, type LensId } from './cameraTelemetry';
 
 const VIEWS: readonly string[] = ['front', 'rear', 'top', 'side', 'bottom'] satisfies ViewId[];
 const LENS_DETAILS = ['iris', 'glass', 'click-switch', 'rear-mount'] as const;

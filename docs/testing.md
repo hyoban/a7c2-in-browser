@@ -6,7 +6,7 @@ Run commands from the repository root. Use Node.js 24.20 or later in the 24.x li
 | ----------------------- | ------------------------------------------------------------- |
 | `pnpm exec vp check`    | Workspace formatting, lint rules and type checks              |
 | `pnpm test`             | Unit tests in the web package using the bundled Vitest        |
-| `pnpm build`            | Viewer production build                                       |
+| `pnpm build`            | Model package and viewer production builds                    |
 | `pnpm check`            | All three checks above plus the existing `tsc --noEmit` check |
 | `pnpm build:cloudflare` | Full [static firmware build](deployment.md) with local assets |
 

@@ -1,3 +1,4 @@
+import { DEFAULT_LENS, LENS_SPECS } from '@hyoban/a7c2-model';
 import { FocusInputs } from './cameraInput';
 import { imagePoint, lcdFrame, sensorCrop, sourceRect } from './sensorFraming';
 import { captureExif } from './captureExif';
@@ -9,8 +10,6 @@ import {
   exposureTiming,
   meteredExposure,
   formatAperture,
-  DEFAULT_LENS,
-  LENS_SPECS,
   DEFAULT_SHUTTER,
   SHUTTER_STOPS,
   type OpticalState,

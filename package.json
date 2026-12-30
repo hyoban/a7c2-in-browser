@@ -11,9 +11,9 @@
   "scripts": {
     "dev": "pnpm --filter web run dev",
     "test": "pnpm --filter web run test",
-    "typecheck": "pnpm --filter web run typecheck",
+    "typecheck": "pnpm -r run typecheck",
     "build:hevc": "pnpm --filter web run build:hevc",
-    "build": "pnpm --filter web run build",
+    "build": "pnpm -r run build",
     "build:cloudflare": "pnpm --filter web run build:cloudflare",
     "preview": "pnpm --filter web run preview",
     "check": "vp check && pnpm typecheck && pnpm test && pnpm build"

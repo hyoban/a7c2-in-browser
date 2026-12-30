@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { paintGrain } from './bodyGeometry';
 import { leatherTextures } from './leather';
-import { MODE_LEGENDS, LENS_SPECS, type LensId } from './cameraTelemetry';
+import { EXPOSURE_MODES, LENS_SPECS, type LensId } from './lenses';
 import { HOUSINGS } from './lensGeometry';
 
 export function createStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget {
@@ -74,7 +74,7 @@ export function dialFace(finish: 'ink' | 'silver' | 'black', mode: boolean) {
     ctx.arc(256, 256, 228, Math.PI * 1.75, Math.PI * 1.25, true);
     ctx.arc(128.72, 128.72, 48, Math.PI * 1.25, Math.PI * 0.25, true);
     ctx.stroke();
-    MODE_LEGENDS.forEach((text, idx) => {
+    EXPOSURE_MODES.forEach((text, idx) => {
       const a = (idx * Math.PI) / 4;
       ctx.save();
       ctx.translate(256 + Math.cos(a) * 180, 256 + Math.sin(a) * 180);

@@ -1,0 +1,53 @@
+{
+  "name": "@hyoban/a7c2-model",
+  "version": "0.1.0",
+  "description": "Procedural, interactive Three.js model of the Sony α7C II and four E-mount lenses",
+  "keywords": [
+    "3d",
+    "a7c2",
+    "camera",
+    "procedural",
+    "three",
+    "threejs"
+  ],
+  "homepage": "https://a7c2.hyoban.cc",
+  "bugs": "https://github.com/hyoban/a7c2-in-browser/issues",
+  "license": "MIT",
+  "author": "Stephen Zhou",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hyoban/a7c2-in-browser.git",
+    "directory": "packages/a7c2-model"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "typecheck": "tsc --noEmit",
+    "prepack": "vp pack"
+  },
+  "devDependencies": {
+    "@types/three": "catalog:",
+    "three": "catalog:",
+    "typescript": "^5.7.3",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "three": ">=0.174.0"
+  }
+}

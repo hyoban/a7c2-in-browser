@@ -15,13 +15,14 @@
     "check": "vp check && pnpm run typecheck && pnpm test && pnpm run build"
   },
   "dependencies": {
+    "@hyoban/a7c2-model": "workspace:*",
     "solid-js": "^1.9.9",
-    "three": "^0.174.0",
+    "three": "catalog:",
     "unkernel": "0.3.0-261211-8c60aa6"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
-    "@types/three": "^0.174.0",
+    "@types/three": "catalog:",
     "playwright-core": "1.66.1",
     "typescript": "^5.7.3",
     "vite": "catalog:",

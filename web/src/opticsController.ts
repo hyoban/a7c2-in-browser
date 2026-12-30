@@ -1,21 +1,18 @@
+import { EXPOSURE_MODES, DEFAULT_LENS, LENS_SPECS, type LensId } from '@hyoban/a7c2-model';
 import { batch, createEffect, createMemo, createSignal, on } from 'solid-js';
 import type { Encoder } from './cameraInput';
 import type { CameraSettings } from './cameraSettings';
 import type { SonyA7C2Firmware, FirmwareStatus } from './firmware';
 import type { ViewfinderEngine } from './viewfinder';
 import {
-  EXPOSURE_MODES,
   apertureAt,
   apertureIndex,
   turnApertureRing,
   ISO_STOPS,
-  DEFAULT_LENS,
-  LENS_SPECS,
   meteredExposure,
   shiftProgram,
   DEFAULT_SHUTTER,
   SHUTTER_STOPS,
-  type LensId,
   type LensControls,
   type OpticalState,
 } from './cameraTelemetry';

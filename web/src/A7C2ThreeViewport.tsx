@@ -1,28 +1,35 @@
+import {
+  dialAngles,
+  dialGesture,
+  type Dial,
+  SHOE,
+  zoomExtension,
+  dragMonitor,
+  LCD_HINGE,
+  type LcdPose,
+  isBay,
+  type Bay,
+  type BayState,
+  buildA7C2Model,
+  POWER_SWEEP,
+  type SensorMotion,
+  type Interactive3DTarget,
+  createTechnicalDrawing,
+  EXPOSURE_MODES,
+  LENS_SPECS,
+  type LensId,
+  type ExposureMode,
+  createStudioEnvironment,
+} from '@hyoban/a7c2-model';
 import { Show, createSignal, createMemo, createEffect, onMount, onCleanup, on, type JSX } from 'solid-js';
-import { dialAngles, dialGesture, type Dial } from './dialGesture';
-import { SHOE } from './shoeGeometry';
-import { zoomExtension } from './lensGeometry';
-import { dragMonitor, LCD_HINGE, DRIVE_POSITIONS, type LcdPose, type BodyControls } from './cameraControls';
-import { isBay, type Bay, type BayState } from './compartments';
+import { DRIVE_POSITIONS, type BodyControls } from './cameraControls';
 import { SONY_KEY } from './constants/sonyKeys';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { buildA7C2Model, POWER_SWEEP, type SensorMotion, type Interactive3DTarget } from './a7c2Model';
 import { PART_BY_ID, PART_VIEWS } from './partViews';
-import { createTechnicalDrawing } from './technicalDrawing';
 import type { ViewId } from './cameraParts';
-import {
-  EXPOSURE_MODES,
-  LENS_SPECS,
-  SHUTTER_STOPS,
-  ISO_STOPS,
-  type OpticalState,
-  type LensId,
-  type ExposureMode,
-  type LensControls,
-} from './cameraTelemetry';
+import { SHUTTER_STOPS, ISO_STOPS, type OpticalState, type LensControls } from './cameraTelemetry';
 
-import { createStudioEnvironment } from './modelMaterials';
 import { BOOT_STEPS, bootPercent, type BootProgress } from './bootProgress';
 import { say, tr, type Copy } from './i18n';
 import { dark, STAGE_COLOR } from './theme';

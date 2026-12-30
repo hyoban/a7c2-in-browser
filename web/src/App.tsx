@@ -1,4 +1,14 @@
 import {
+  type SensorMotion,
+  LCD_PRESETS,
+  type LcdPose,
+  changeBay,
+  type BayState,
+  type Bay,
+  LENS_SPECS,
+  type LensId,
+} from '@hyoban/a7c2-model';
+import {
   Show,
   batch,
   createSignal,
@@ -16,12 +26,9 @@ import { histogramPlane } from './histogram';
 import { UI_EVENT, MODE_VALUES, type Encoder } from './cameraInput';
 import { capturePlan, defaultSettings, type CameraSettings } from './cameraSettings';
 import { recordSensor } from './recording';
-import type { SensorMotion } from './a7c2Model';
-import { createBodyControls, LCD_PRESETS, type LcdPose } from './cameraControls';
-import { changeBay, type BayState, type Bay } from './compartments';
+import { createBodyControls } from './cameraControls';
 import { CAMERA_PARTS, type PartCategory, type ViewId } from './cameraParts';
 import { A7C2ThreeViewport, type StageInsets } from './A7C2ThreeViewport';
-import { LENS_SPECS, type LensId } from './cameraTelemetry';
 import { locale, say, toggleLocale, tr, type Copy } from './i18n';
 import { createOpticsController } from './opticsController';
 import { CameraTools, MediaDownload } from './components/CameraTools';

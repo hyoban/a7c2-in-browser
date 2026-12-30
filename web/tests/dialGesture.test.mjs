@@ -1,7 +1,7 @@
 import { test } from 'vite-plus/test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { dialGesture, dialAngles } from '../src/dialGesture.ts';
+import { dialGesture, dialAngles } from '@hyoban/a7c2-model';
 import { createBodyControls } from '../src/cameraControls.ts';
 
 const rect = { left: 25, top: 50, width: 800, height: 800 };

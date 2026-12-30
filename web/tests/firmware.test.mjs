@@ -454,7 +454,8 @@ test('capture EXIF retains the JPEG scan, focal length and extended ISO through 
 });
 
 test('the A detent follows the last numeric stop on each lens', async () => {
-  const { LENS_SPECS, turnApertureRing } = await import('../src/cameraTelemetry.ts');
+  const { LENS_SPECS } = await import('@hyoban/a7c2-model');
+  const { turnApertureRing } = await import('../src/cameraTelemetry.ts');
   for (const lens of Object.values(LENS_SPECS)) {
     const turn = (value, delta) => turnApertureRing(lens, value, delta, false);
     assert.equal(turn(null, -1), lens.apertureMaxX100);

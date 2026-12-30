@@ -1,4 +1,4 @@
-import { SHOE } from './shoeGeometry';
+import { SHOE } from '@hyoban/a7c2-model';
 import type { ViewId } from './cameraParts';
 
 type Point = [number, number, number];

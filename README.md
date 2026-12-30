@@ -14,7 +14,7 @@ The hosted demo runs Sony ILCE-7CM2 firmware 2.01 inside the browser. SolidJS an
 
 ## Run the 3D viewer
 
-Use Node.js 24.20 or later in the 24.x line and pnpm 12.31.0. The repository root owns the workspace and lockfile. The `web` package contains the Vite+ application. From the root, run
+Use Node.js 24.20 or later in the 24.x line and pnpm 12.31.0. The repository root owns the workspace and lockfile. The `web` package contains the Vite+ application. [`packages/a7c2-model`](packages/a7c2-model/README.md) contains the Three.js model, published as `@hyoban/a7c2-model`. From the root, run
 
 ```sh
 pnpm install --frozen-lockfile

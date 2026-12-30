@@ -1,6 +1,6 @@
 import { test } from 'vite-plus/test';
 import assert from 'node:assert/strict';
-import { changeBay, openBay } from '../src/compartments.ts';
+import { changeBay, openBay } from '@hyoban/a7c2-model';
 import {
   audioLevelKey,
   blankFnSelection,

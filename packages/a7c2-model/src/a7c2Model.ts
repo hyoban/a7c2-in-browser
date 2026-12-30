@@ -3,9 +3,9 @@ import { BAY_X, BAY_Z, HINGE_X, cutBatteryWell, batteryCover, batteryTravel } fr
 import { SHOE, shoeTravel, shoeRails, contactBank } from './shoeGeometry';
 import { finderDisplay } from './finderDisplay';
 import { MOUNT_CONTACTS, unlockAngle } from './mountLayout';
-import { LCD_HINGE } from './cameraControls';
+import { LCD_HINGE } from './lcdPose';
 import { rearPrint } from './rearLegends';
-import { SONY_KEY } from './constants/sonyKeys';
+import { SONY_KEY } from './sonyKeys';
 import {
   taperShoulder,
   projectPaint,
@@ -48,8 +48,8 @@ import {
   zoomExtension,
 } from './lensGeometry';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
-import { DEFAULT_LENS, LENS_SPECS, type LensId } from './cameraTelemetry';
-import type { Copy } from './i18n';
+import { DEFAULT_LENS, LENS_SPECS, type LensId } from './lenses';
+import type { Copy } from './copy';
 import { displayAlpha } from './technicalDrawing';
 
 const EXPLODE_OFFSETS: Record<string, [number, number, number]> = {
@@ -69,7 +69,7 @@ const EXPLODE_OFFSETS: Record<string, [number, number, number]> = {
 
 export const POWER_SWEEP = -0.58;
 
-type Interactive3DAction =
+export type Interactive3DAction =
   | 'inspect-plate'
   | 'battery-latch'
   | 'toggle-shoe-cap'
@@ -108,13 +108,13 @@ export interface Interactive3DTarget {
   partId?: string;
 }
 
-interface ClickableButton {
+export interface ClickableButton {
   mesh: THREE.Object3D;
   keyCode: number;
   label: string;
 }
 
-interface LensSettings {
+export interface LensSettings {
   mfSwitch?: boolean;
   clickStops?: boolean;
   apertureX100: number;
@@ -127,7 +127,7 @@ interface LensSettings {
   filter: boolean;
 }
 
-type LensSwitchPreview = { action: 'toggle-af' | 'toggle-click'; position: number };
+export type LensSwitchPreview = { action: 'toggle-af' | 'toggle-click'; position: number };
 
 export interface A7C2ModelHandle {
   lensTargets: WeakMap<THREE.Object3D, Interactive3DTarget>;

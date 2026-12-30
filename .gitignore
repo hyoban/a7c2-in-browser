@@ -24,6 +24,7 @@ DSC[0-9][0-9][0-9][0-9][0-9].*
 # Dependencies, generated encoder, builds and deployment state
 node_modules/
 web/dist/
+packages/*/dist/
 web/public/hevc/
 .wrangler/
 

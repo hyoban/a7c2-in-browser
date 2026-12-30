@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { LENS_SPECS, type LensId } from './cameraTelemetry';
+import { LENS_SPECS, type LensId } from './lenses';
 
 // Axial stations measured from the flange in 10 mm units. The overall
 // dimensions are from Sony. Intermediate transitions follow the product views.

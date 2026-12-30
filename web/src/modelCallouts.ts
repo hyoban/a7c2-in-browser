@@ -1,9 +1,7 @@
+import { type A7C2ModelHandle, isBay, LENS_SPECS, type LensId } from '@hyoban/a7c2-model';
 import { layoutColumn, type CalloutPlacement } from './calloutLayout';
 import * as THREE from 'three';
-import type { A7C2ModelHandle } from './a7c2Model';
-import { isBay } from './compartments';
 import { PART_VIEWS } from './partViews';
-import { LENS_SPECS, type LensId } from './cameraTelemetry';
 
 interface ProjectedItem extends CalloutPlacement {
   g: SVGGElement;

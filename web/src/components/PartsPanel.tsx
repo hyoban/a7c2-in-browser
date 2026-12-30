@@ -1,8 +1,16 @@
+import {
+  OPTICAL_GROUPS,
+  LCD_PRESETS,
+  type LcdPose,
+  BAYS,
+  isBay,
+  type Bay,
+  type BayState,
+  type LensSpec,
+} from '@hyoban/a7c2-model';
 import { Show, createMemo, type JSX } from 'solid-js';
-import { OPTICAL_GROUPS } from '../lensGeometry';
-import { DRIVE_POSITIONS, LCD_PRESETS, type LcdPose, type BodyControls } from '../cameraControls';
-import { BAYS, isBay, type Bay, type BayState } from '../compartments';
-import type { LensSpec, LensControls, OpticalState } from '../cameraTelemetry';
+import { DRIVE_POSITIONS, type BodyControls } from '../cameraControls';
+import type { LensControls, OpticalState } from '../cameraTelemetry';
 import { CAMERA_PARTS } from '../cameraParts';
 import { say, tr } from '../i18n';
 import { CloseIcon } from './Icons';

@@ -63,6 +63,14 @@ a7c2-in-browser/
 ├── scripts/
 │   ├── build-hevc.sh        # Build the optional x265 WebAssembly encoder
 │   └── build-shims.sh       # Cross-compile ARM64 shim .so libraries via Docker container
+├── packages/
+│   └── a7c2-model/          # Published to npm as @hyoban/a7c2-model, no SolidJS or firmware code
+│       └── src/
+│           ├── index.ts           # Public API
+│           ├── a7c2Model.ts       # Procedural Sony α7C II 3D model + spring mechanical actuators
+│           ├── modelMaterials.ts  # Surface textures, materials and studio lighting
+│           ├── technicalDrawing.ts # Line-art render pass
+│           └── lenses.ts          # E-mount lens specs and exposure mode names
 └── web/
     ├── firmware-files.mjs   # Shared paths for local development and static packaging
     ├── vite.config.ts       # COOP/COEP headers + HTTP Range server for local firmware partitions
@@ -70,14 +78,12 @@ a7c2-in-browser/
         ├── App.tsx                  # SolidJS manual, LCD compositor and camera controls
         ├── A7C2ThreeViewport.tsx    # 360° 3D CAD line-art & studio viewport + raycasted interactions
         ├── modelCallouts.ts         # SVG labels, projection and occlusion
-        ├── modelMaterials.ts        # Surface textures, materials and studio lighting
         ├── opticsController.ts      # Lens controls, metering and firmware telemetry
         ├── cameraParts.ts           # Part descriptions, categories and default views
-        ├── a7c2Model.ts             # Procedural Sony α7C II 3D model + spring mechanical actuators
         ├── guestRuntime.ts          # Lazy VM import and host filesystem adapter
         ├── guestSetup.sh            # Guest filesystem and process setup
         ├── firmware.ts              # unkernel.wasm VM lifecycle, keybus, telemetry & NVRAM sync
         ├── viewfinder.ts            # Live webcam / optical 33MP CMOS sim, digital level & JPG capture
-        ├── cameraTelemetry.ts       # E-mount lens specs, exposure stops & brightness calculation
+        ├── cameraTelemetry.ts       # Exposure stops & brightness calculation
         └── nvram.ts                 # IndexedDB persistence for Backup.bin & virtual SD gallery
 ```
